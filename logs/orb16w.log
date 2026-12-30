@@ -1,0 +1,83 @@
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c 
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c 
+c Version 4.0.5 33c079a734580d31b0b11ed1552e7579b00ffe95
+c gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 -W -Wall -O3 -DNDEBUG
+c Sun Dec 20 23:33:53 UTC 2026 Linux htch-runtime 7.0.0-58-generic x86_64
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   orb16w.cnf
+c
+c parsed 'p cnf 15834 35139' header
+c closing input after reading 2820540 bytes (3 MB)
+c finished parsing after 0.03 seconds
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c seconds switched rate     size/glue tier1  binary          remaining
+c        MB reductions conflicts size  tier2     irredundant
+c         level restarts redundant glue  trail          variables
+c
+c *  0.03  8 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 19872 15266 15561 98%
+c (  0.05 13 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 19872 15266 15561 98%
+c .  0.05 13 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 19872 14994 15561 98%
+c )  0.11 14 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 19872 14994 15561 98%
+c {  0.12 14 0 0 0  0 0   0   0 0.0 0 0 2 6 0% 19872 14994 15561 98%
+c i  0.12 14 5738 0 0  0 100 103  59 1.1 44 40 2 6 40% 19874 14994 15490 98%
+c }  0.13 14 4213 0 0  0 65 165  82 1.2 38 33 23 59 30% 19876 14994 15396 97%
+c 0  0.13 14 4213 0 0  0 65 165  82 1.2 38 33 23 59 30% 19876 14994 15396 97%
+c
+c ---- [ result ] ------------------------------------------------------------
+c
+s UNSATISFIABLE
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c           0.06   46.21 %  preprocess
+c           0.05   42.28 %  probe
+c           0.03   26.99 %  sweep
+c           0.03   25.71 %  lucky
+c           0.03   20.83 %  parse
+c           0.01    6.92 %  search
+c           0.01    6.91 %  focused
+c           0.01    6.59 %  congruence
+c           0.01    4.88 %  factor
+c           0.00    3.30 %  substitute
+c           0.00    0.48 %  backbone
+c           0.00    0.00 %  simplify
+c =============================================
+c           0.13  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c chronological:                           82               50 %  conflicts
+c conflicts:                              165             1292.09 per second
+c decisions:                            10298               62.41 per conflict
+c iterations:                               2                0 %  variables
+c propagations:                        794390          6220752    per second
+c switched:                                 0                0    interval
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c focused glue 23    used  1 clauses  0.66% accumulated 49.67% tier1
+c focused glue 24    used  2 clauses  1.32% accumulated 50.99%
+c focused glue 25-57 used 54 clauses 35.76% accumulated 86.75%
+c focused glue 58    used  3 clauses  1.99% accumulated 88.74%
+c focused glue 59    used  1 clauses  0.66% accumulated 89.40% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:         15069184 bytes         14 MB
+c process-time:                                              0.13 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20
+orb16w:20
